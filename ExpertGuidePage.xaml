@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.ExpertGuidePage"
+             Title="2026 Code Lookup"
+             BackgroundColor="#0A0A0B">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="25">
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="CODE SEARCH" TextColor="#FF9800" FontSize="28" FontAttributes="Bold" />
+                <Label Text="Find 2026 Article Revisions" TextColor="#8E8E93" FontSize="13" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#FF9800" StrokeThickness="1" BackgroundColor="#1C1C1E" Padding="5" StrokeShape="RoundRectangle 15">
+                <Entry x:Name="SearchEntry" 
+                       Placeholder="Ex: 210.8 or HVAC" 
+                       PlaceholderColor="#444" 
+                       TextColor="White" 
+                       HorizontalTextAlignment="Center"
+                       BackgroundColor="Transparent"
+                       TextChanged="OnSearchTextChanged" />
+            </Border>
+
+            <VerticalStackLayout x:Name="ResultsContainer" Spacing="15">
+                <Border BackgroundColor="#1C1C1E" Stroke="#2C2C2E" Padding="15" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="ARTICLE 120 (NEW)" TextColor="#FF9800" FontAttributes="Bold" />
+                        <Label Text="Now covers Load Calculations (formerly Art. 220)." TextColor="White" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="#1C1C1E" Stroke="#2C2C2E" Padding="15" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="ARTICLE 210.8(F)" TextColor="#FF3B30" FontAttributes="Bold" />
+                        <Label Text="Mandatory GFCI for outdoor HVAC equipment." TextColor="White" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Button Text="BACK TO DASHBOARD" Clicked="OnBackClicked" 
+                    BackgroundColor="Transparent" BorderColor="#333" BorderWidth="1"
+                    TextColor="#8E8E93" CornerRadius="12" HeightRequest="50" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

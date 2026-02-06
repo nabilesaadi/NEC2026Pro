@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.MainPage"
+             BackgroundColor="#0A0A0B">
+
+    <ContentPage.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#1C1C1E" />
+            <Setter Property="Stroke" Value="#2C2C2E" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="HeightRequest" Value="140" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+        </Style>
+
+        <Style x:Key="CardLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="24" Spacing="25">
+
+                <VerticalStackLayout Spacing="8" Margin="0,20,0,20" HorizontalOptions="Center">
+                    <Image Source="testicon.png" 
+                           HeightRequest="110" 
+                           WidthRequest="110" 
+                           HorizontalOptions="Center" 
+                           Margin="0,0,0,10" />
+
+                    <Label Text="NEC 2026 PRO" 
+                           TextColor="#FF9800" 
+                           FontSize="34" 
+                           FontAttributes="Bold" 
+                           HorizontalTextAlignment="Center" 
+                           CharacterSpacing="2.5" />
+
+                    <Label Text="Electrical Compliance &amp; Engineering" 
+                           TextColor="#8E8E93" 
+                           FontSize="14" 
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <Border Stroke="#FF3B30" StrokeThickness="0.5" BackgroundColor="#2C0F0F" Padding="16" StrokeShape="RoundRectangle 16">
+                    <VerticalStackLayout Spacing="5">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="●" TextColor="#FF3B30" VerticalOptions="Center" />
+                            <Label Text="2026 ENFORCEMENT" TextColor="#FF3B30" FontSize="11" FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+                        <Label Text="Outdoor HVAC GFCI protection is now mandatory (Ref: 210.8(F))." 
+                               TextColor="White" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenCalculatorClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="⚡" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="VOLTAGE DROP" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnViewGuideClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📖" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="CODE FINDER" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenLoadCalcClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="🏠" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="LOAD CALC" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenWireSizingClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📏" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="WIRE SIZING" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenConduitFillClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="🚇" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="CONDUIT FILL" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenBoxFillClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📦" FontSize="30" HorizontalOptions="Center" />
+                            <Label Text="BOX FILL" Style="{StaticResource CardLabelStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

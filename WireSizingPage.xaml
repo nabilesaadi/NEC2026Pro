@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.WireSizingPage"
+             Title="Wire Sizing (Art. 310)"
+             BackgroundColor="#0A0A0B">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="25">
+
+            <VerticalStackLayout Spacing="5" Margin="0,10,0,10">
+                <Label Text="WIRE SIZING" TextColor="#FF9800" FontSize="28" FontAttributes="Bold" />
+                <Label Text="NEC Table 310.16 (75°C Terminations)" TextColor="#8E8E93" FontSize="13" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#2C2C2E" BackgroundColor="#1C1C1E" Padding="20" StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="20">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="AMPERAGE (AMPS)" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Entry x:Name="AmpsEntry" Keyboard="Numeric" Placeholder="e.g. 100" 
+                               TextColor="White" PlaceholderColor="#444" BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="CONDUCTOR MATERIAL" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Picker x:Name="MaterialPicker" TextColor="White" TitleColor="#444" 
+                                Title="Select Material" BackgroundColor="Transparent">
+                            <Picker.Items>
+                                <x:String>Copper (Cu)</x:String>
+                                <x:String>Aluminum (Al)</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <Button Text="FIND WIRE SIZE" Clicked="OnSizeClicked" 
+                            BackgroundColor="#FF9800" TextColor="Black" FontAttributes="Bold" 
+                            CornerRadius="12" HeightRequest="55" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="ResultBorder" IsVisible="False" Stroke="#00FF00" StrokeThickness="0.5" 
+                    BackgroundColor="#0F1E0F" Padding="20" StrokeShape="RoundRectangle 20" Opacity="0">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label x:Name="ResultLabel" TextColor="#00FF00" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="Calculated for 75°C Terminations" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Note: Verify ambient temperature and conduit fill derating for final installation." 
+                   TextColor="#8E8E93" FontSize="11" FontAttributes="Italic" HorizontalTextAlignment="Center" Padding="10,0" />
+
+            <Button Text="DISMISS" Clicked="OnBackClicked" 
+                    BackgroundColor="Transparent" BorderColor="#333" BorderWidth="1"
+                    TextColor="#8E8E93" CornerRadius="12" HeightRequest="50" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

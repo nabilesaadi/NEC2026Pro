@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.CalculatorPage"
+             Title="Voltage Drop"
+             BackgroundColor="#0A0A0B">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="VOLTAGE DROP" TextColor="#FF9800" FontSize="28" FontAttributes="Bold" />
+                <Label Text="Accuracy for Long Runs (Art. 210.19)" TextColor="#8E8E93" FontSize="13" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#2C2C2E" BackgroundColor="#1C1C1E" Padding="20" StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="15">
+                    <Entry x:Name="VoltageEntry" Keyboard="Numeric" Placeholder="Voltage (V) - e.g. 120" TextColor="White" />
+                    <BoxView HeightRequest="1" Color="#333" />
+                    <Entry x:Name="CurrentEntry" Keyboard="Numeric" Placeholder="Current (A) - e.g. 20" TextColor="White" />
+                    <BoxView HeightRequest="1" Color="#333" />
+                    <Entry x:Name="DistanceEntry" Keyboard="Numeric" Placeholder="Distance (Ft) - e.g. 100" TextColor="White" />
+
+                    <Button Text="CALCULATE DROP" Clicked="OnCalculateClicked" 
+                            BackgroundColor="#FF9800" TextColor="Black" FontAttributes="Bold" 
+                            CornerRadius="12" HeightRequest="55" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="ResultBorder" IsVisible="False" Stroke="#00FF00" StrokeThickness="0.5" 
+                    BackgroundColor="#0F1E0F" Padding="20" StrokeShape="RoundRectangle 20" Opacity="0">
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label x:Name="DropLabel" TextColor="#00FF00" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="PercentLabel" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="DISMISS" Clicked="OnBackClicked" 
+                    BackgroundColor="Transparent" BorderColor="#333" BorderWidth="1"
+                    TextColor="#8E8E93" CornerRadius="12" HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.LoadCalcPage"
+             BackgroundColor="#0A0A0B"
+             Title="Art. 120 Calculator">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="25">
+
+            <VerticalStackLayout Spacing="5" Margin="0,10,0,10">
+                <Label Text="RESIDENTIAL LOAD" TextColor="#FF9800" FontSize="28" FontAttributes="Bold" />
+                <Label Text="NEC 2026 Standard (Formerly Art. 220)" TextColor="#8E8E93" FontSize="13" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#2C2C2E" BackgroundColor="#1C1C1E" Padding="20" StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="20">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="LIVING AREA (SQ. FT.)" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Entry x:Name="AreaEntry" Keyboard="Numeric" Placeholder="e.g. 2500" 
+                               TextColor="White" PlaceholderColor="#444" BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="SMALL APPLIANCE CIRCUITS" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Entry x:Name="CircuitsEntry" Keyboard="Numeric" Text="2" 
+                               TextColor="White" BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <Button Text="RUN CALCULATION" Clicked="OnCalculateClicked" 
+                            BackgroundColor="#FF9800" TextColor="Black" FontAttributes="Bold" 
+                            CornerRadius="12" HeightRequest="55" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="ResultBorder" IsVisible="False" Stroke="#00FF00" StrokeThickness="0.5" 
+                    BackgroundColor="#0F1E0F" Padding="20" StrokeShape="RoundRectangle 20" Opacity="0">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label x:Name="TotalVALabel" TextColor="#00FF00" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="AmpsLabel" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                    <Label Text="Verified per Art. 120.12 &amp; 120.52" TextColor="#8E8E93" FontSize="11" Margin="0,5,0,0" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="DISMISS" Clicked="OnBackClicked" 
+                    BackgroundColor="Transparent" BorderColor="#333" BorderWidth="1"
+                    TextColor="#8E8E93" CornerRadius="12" HeightRequest="50" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

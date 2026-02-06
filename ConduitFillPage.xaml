@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NEC2026Pro.ConduitFillPage"
+             BackgroundColor="#0A0A0B"
+             Title="Annex C Calculator">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="25">
+
+            <VerticalStackLayout Spacing="5" Margin="0,10,0,10">
+                <Label Text="CONDUIT FILL" TextColor="#FF9800" FontSize="28" FontAttributes="Bold" />
+                <Label Text="NEC Annex C Compliance (Standard Fill)" TextColor="#8E8E93" FontSize="13" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#2C2C2E" BackgroundColor="#1C1C1E" Padding="20" StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="18">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="CONDUIT TYPE &amp; SIZE" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Picker x:Name="SizePicker" TextColor="White" Title="Select Size" TitleColor="#444">
+                            <Picker.Items>
+                                <x:String>1/2" EMT</x:String>
+                                <x:String>3/4" EMT</x:String>
+                                <x:String>1" EMT</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="WIRE GAUGE (THHN/THWN)" TextColor="#8E8E93" FontSize="11" FontAttributes="Bold" />
+                        <Picker x:Name="WirePicker" TextColor="White" Title="Select Gauge" TitleColor="#444">
+                            <Picker.Items>
+                                <x:String>14 AWG</x:String>
+                                <x:String>12 AWG</x:String>
+                                <x:String>10 AWG</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <BoxView HeightRequest="1" Color="#333" />
+                    </VerticalStackLayout>
+
+                    <Button Text="CALCULATE MAX CAPACITY" Clicked="OnCalculateClicked" 
+                            BackgroundColor="#FF9800" TextColor="Black" FontAttributes="Bold" 
+                            CornerRadius="12" HeightRequest="55" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="ResultBorder" IsVisible="False" Stroke="#00FF00" StrokeThickness="0.5" 
+                    BackgroundColor="#0F1E0F" Padding="20" StrokeShape="RoundRectangle 20" Opacity="0">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label x:Name="ResultLabel" TextColor="#00FF00" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="Maximum Allowable Conductors" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="DONE" Clicked="OnBackClicked" 
+                    BackgroundColor="Transparent" BorderColor="#333" BorderWidth="1"
+                    TextColor="#8E8E93" CornerRadius="12" HeightRequest="50" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
